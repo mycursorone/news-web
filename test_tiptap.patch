@@ -1,0 +1,42 @@
+--- frontend/components/admin/TipTapEditor.tsx
++++ frontend/components/admin/TipTapEditor.tsx
+@@ -73,6 +73,7 @@
+       editor.commands.setContent(sourceHtml, { emitUpdate: false });
+       onChange(sourceHtml);
+       setSourceMode(false);
+     } else {
+       setSourceHtml(editor.getHTML());
+       setSourceMode(true);
+     }
+@@ -160,13 +161,16 @@
+ 
+       {/* 编辑区 */}
+       {sourceMode ? (
+-        <textarea
+-          value={sourceHtml}
+-          onChange={e => setSourceHtml(e.target.value)}
+-          className="w-full min-h-[120px] px-3 py-2 font-mono text-xs text-navy-700 bg-navy-50 resize-y focus:outline-none"
+-          spellCheck={false}
+-        />
++        <div className="grid grid-cols-2 divide-x divide-navy-200 min-h-[300px]">
++          {/* 实时预览 (禁用交互或保持半交互) */}
++          <div className="bg-white overflow-y-auto">
++            <EditorContent editor={editor} />
++          </div>
++          {/* HTML 源码狂热编辑区 */}
++          <textarea
++            value={sourceHtml}
++            onChange={e => {
++              const val = e.target.value;
++              setSourceHtml(val);
++              editor.commands.setContent(val, { emitUpdate: false });
++              onChange(val);
++            }}
++            className="w-full min-h-full px-4 py-3 font-mono text-[13px] leading-relaxed text-emerald-400 bg-slate-900 resize-y focus:outline-none"
++            spellCheck={false}
++            placeholder="<!-- 在此编写原生 HTML，左侧将实时渲染预览 -->"
++          />
++        </div>
+       ) : (
+         <EditorContent editor={editor} />
+       )}

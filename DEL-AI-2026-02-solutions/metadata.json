@@ -1,0 +1,7 @@
+{
+  "name": "Synology Solutions Showcase",
+  "description": "A high-end, 5-screen immersive experience demonstrating Synology NAS solutions with integrated AI assistant for personalized recommendations.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}

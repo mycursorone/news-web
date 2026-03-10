@@ -1,0 +1,42 @@
+module.exports = {
+    apps: [
+        {
+            name: 'nas-backend',
+            script: '/var/solutions-back/backend/dist/index.js',
+            cwd: '/var/solutions-back/backend',
+            instances: 1,
+            exec_mode: 'fork',
+            watch: false,
+            max_memory_restart: '512M',
+            env: {
+                NODE_ENV: 'production',
+                PORT: 4000,
+            },
+            error_file: '/var/log/pm2/nas-backend-error.log',
+            out_file: '/var/log/pm2/nas-backend-out.log',
+            log_date_format: 'YYYY-MM-DD HH:mm:ss',
+            restart_delay: 3000,
+            autorestart: true,
+        },
+        {
+            name: 'nas-frontend',
+            script: 'npm',
+            args: 'run dev',
+            cwd: '/var/solutions-back/frontend',
+            instances: 1,
+            exec_mode: 'fork',
+            watch: false,
+            max_memory_restart: '512M',
+            env: {
+                NODE_ENV: 'development',
+                PORT: 3000,
+                HOSTNAME: '0.0.0.0',
+            },
+            error_file: '/var/log/pm2/nas-frontend-error.log',
+            out_file: '/var/log/pm2/nas-frontend-out.log',
+            log_date_format: 'YYYY-MM-DD HH:mm:ss',
+            restart_delay: 3000,
+            autorestart: true,
+        },
+    ],
+};

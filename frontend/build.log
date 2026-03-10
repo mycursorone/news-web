@@ -1,0 +1,64 @@
+
+> frontend@0.1.0 build
+> next build
+
+  ▲ Next.js 14.2.35
+  - Environments: .env.local
+
+   Creating an optimized production build ...
+ ✓ Compiled successfully
+   Linting and checking validity of types ...
+ ⨯ ESLint: traverse is not a function
+   Collecting page data ...
+   Generating static pages (0/28) ...
+   Generating static pages (7/28) 
+   Generating static pages (14/28) 
+   Generating static pages (21/28) 
+ ✓ Generating static pages (28/28)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                              Size     First Load JS
+┌ ƒ /                                    184 B          96.3 kB
+├ ○ /_not-found                          878 B          88.3 kB
+├ ○ /admin                               143 B          87.6 kB
+├ ○ /admin/accounts                      2.92 kB         104 kB
+├ ○ /admin/cases                         1.99 kB         103 kB
+├ ƒ /admin/cases/[id]/edit               4.71 kB         109 kB
+├ ○ /admin/cases/new                     3.22 kB         107 kB
+├ ○ /admin/channels                      1.74 kB         103 kB
+├ ○ /admin/dashboard                     2.41 kB         103 kB
+├ ○ /admin/login                         3.28 kB        90.7 kB
+├ ○ /admin/news                          2.03 kB         103 kB
+├ ○ /admin/news-channels                 1.94 kB         103 kB
+├ ƒ /admin/news/[id]/edit                4.37 kB         109 kB
+├ ○ /admin/news/new                      3.36 kB         108 kB
+├ ○ /admin/products                      2.02 kB         103 kB
+├ ƒ /admin/products/[id]/edit            1.9 kB          103 kB
+├ ○ /admin/products/new                  1.94 kB         103 kB
+├ ○ /admin/redirects                     2.25 kB         103 kB
+├ ○ /admin/seo                           8.8 kB          110 kB
+├ ○ /admin/seo-assets                    4 kB            105 kB
+├ ○ /admin/sidebar                       3.96 kB         105 kB
+├ ○ /admin/solutions                     2.07 kB         103 kB
+├ ƒ /admin/solutions/[id]/edit           4.68 kB         109 kB
+├ ○ /admin/solutions/new                 3.98 kB         108 kB
+├ ○ /admin/tags                          1.6 kB          102 kB
+├ ○ /cases                               4.46 kB         101 kB
+├ ƒ /cases/[slug]                        2.37 kB        98.5 kB
+├ ƒ /news                                186 B          96.3 kB
+├ ƒ /news/[slug]                         1.04 kB        97.2 kB
+├ ƒ /news/category/[slug]                184 B          96.3 kB
+├ ○ /robots.txt                          0 B                0 B
+├ ○ /solutions                           140 B           101 kB
+├ ƒ /solutions/[slug]                    2.29 kB        98.4 kB
+└ ƒ /solutions/channel/[slug]            140 B           101 kB
++ First Load JS shared by all            87.5 kB
+  ├ chunks/2117-c9a487505f20dd8d.js      31.7 kB
+  ├ chunks/fd9d1056-6a59c534195b83e5.js  53.7 kB
+  └ other shared chunks (total)          2.06 kB
+
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
